@@ -4,10 +4,10 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 
 # Dependencies to build SCHISM model and BMI 
 
-* cmake/3.20.1
-* intel/2022.3.0
-* impi/2022.3.0
-* netcdf-hdf5parallel/4.7.4
+1.  cmake/3.20.1
+2.  intel/2022.3.0
+3.  impi/2022.3.0
+4.  netcdf-hdf5parallel/4.7.4
 
 * export FC=mpiifort 
 * export CXX=mpiicpc
