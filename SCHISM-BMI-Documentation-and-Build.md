@@ -4,14 +4,14 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 
 # Dependencies to build SCHISM model and BMI 
 
-cmake/3.20.1
-intel/2022.3.0
-impi/2022.3.0
-netcdf-hdf5parallel/4.7.4
+* cmake/3.20.1
+* intel/2022.3.0
+* impi/2022.3.0
+* netcdf-hdf5parallel/4.7.4
 
-export FC=mpiifort 
-export CXX=mpiicpc
-export CC=mpiicc
+* export FC=mpiifort 
+* export CXX=mpiicpc
+* export CC=mpiicc
 
 # Build the SCHISM model initial modules and libraries to link to BMI based on supercomputer dependencies (example is for RDHPCS Hera cluster)
 
