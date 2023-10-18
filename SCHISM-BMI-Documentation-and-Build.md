@@ -61,4 +61,4 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 
 8. Copy over the "schism_driver" within the "build" directory you've created to your SCHISM model setup. Then, copy over the file within "./SCHISM_BMI/namelist.input" to your SCHISM model setup. The namelist.input is basically the BMI configuration file required to specify SCHISM model dependencies need to execute its BMI shared libaries and a linked BMI driver. 
 
-9. Within your SCHISM model setup directory, you execute the SCHISM BMI model with the following command line logic linked to intel MPI capabilities: "mpirun -np 1 schism_driver namelist.input"
+9. Within your SCHISM model setup directory, you execute the SCHISM BMI model with the following command line that essentially links the intel MPI capabilities to the BMI driver executable: "mpirun -np 1 schism_driver namelist.input"
