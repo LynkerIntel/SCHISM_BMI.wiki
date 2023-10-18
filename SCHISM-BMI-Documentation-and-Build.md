@@ -2,6 +2,7 @@
 
 This wiki page here illustrates the SCHISM model and it's BMI dependencies for compilation, step by step instructions for compiling the BMI shared libraries and building the BMI driver unit test for a given SCHISM model setup to test out BMI functionality and model workflow within a theoretical NextGen formulation. Users are advised that this documentation is preliminary and coastal model evaluation as a NextGen formulation within the model engine is underway and initial BMI development stages have been confined to utilizing a SCHISM model setup on only a single thread (serial implementation). Future initiatives will expand BMI capabilities to deal with an MPI communicator long-term to run the SCHISM model on larger meshes. 
 
+
 # Dependencies to build SCHISM model and BMI 
 
 1.  cmake/3.20.1
@@ -12,6 +13,26 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 * export FC=mpiifort 
 * export CXX=mpiicpc
 * export CC=mpiicc
+
+
+# Top directory structure
+
+* src/ = SCHISM model engine source code 
+* cmake/ = Cmake build setups to configure SCHISM model setup settings
+* src/CMakeLists.txt = SCHISM model CMakeLists.txt file that directly controls the SCHISM model build and compilation based on user environment
+* SCHISM_BMI/ = Directory where BMI source code, BMI driver Cmake build, and BMI driver source code is located for current SCHISM BMI build. 
+
+
+# BMI directory structure
+
+* BMI/ = Directory where BMI shared library source code is located
+* src/ = Directory where BMI driver source code is located
+* SCHISM_LIB_NWM_BMI = Directory where the user will place SCHISM model engine compiled libraries and modules required to link and build BMI shared libraries and driver
+* module = Directory of Cmake modules that are used to find and compile libraries and packages required for SCHISM and it's BMI shared libraires. 
+* iso_c_fortran_bmi tar gz file = Directory where BMI Fortran source code is linked for compiling C+ pointer functions within BMI shared library.
+* CMakeLists.txt, namelist.input = Files for compiling SCHISM BMI shared libraries and driver using CMake and the required "BMI configuration" file for DFLOWFM respectively.
+* ParMetis, Metis tar gz files = Tar zipped files that are required to be unzipped and available SCHISM libraries to build and link with the BMI shared libraries during its compilation. 
+
 
 # Build the SCHISM model initial modules and libraries to link to BMI based on supercomputer dependencies (example is for RDHPCS Hera cluster)
 
