@@ -39,30 +39,37 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 1. cd schism_NWM_BMI/cmake 
 
 2. Insert/replace the following three lines in the file: "SCHISM.local.build"
+```
   set (OLDIO ON CACHE BOOLEAN "Old nc output (each rank dumps its own data)")
   set (USE_ATMOS ON CACHE BOOLEAN "Coupling with atmospheric model via ESMF")
   set (USE_NWM_BMI ON CACHE BOOLEAN "Use NWM BMI for source and some b.c.")
+```
 
-3. Insert the following lines within CMakeLists.txt in ../src directory to enable BMI compliancy for SCHISM
-  ########### SCHISM BMI ADDITIONAL FLAGS TO ENABLE PARMETIS/METIS SHARED LIBRARIES ##########
-  set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
-  set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
-  set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -fPIC")
+3. Insert the following line within CMakeLists.txt in ../src directory to enable BMI compliance for SCHISM
+```
+  add_compile_options("-fPIC")
+```
 
-4. Modify the following lines within CMakeLists.txt in ../src directory to enable BMI compliancy for SCHISM
+4. Modify the following lines within CMakeLists.txt in ../src directory to enable BMI compliance for SCHISM
+```
   define_opt(OLDIO "Old nc output option" ON)
   define_opt(USE_ATMOS "Atmospheric model output option" ON)
   define_opt(USE_NWM_BMI "Use NWM BMI for source and some b.c." ON)
+```
 
 5. To build SCHISM system using cmake version 3.12 or higher:
+```
   mkdir ../build
   cd ../build; rm -rf *
   cmake -C ../cmake/SCHISM.local.build
   make VERBOSE=1 pschism
+```
 
 6. Copy over include and lib SCHISM libraries/modules directory to the SCHISM BMI directory where we will link these shared libraries respectively
+```
   scp -r lib ../SCHISM_BMI/SCHISM_LIB_NWM_BMI
   scp -r include ../SCHISM_BMI/SCHISM_LIB_NWM_BMI
+```
 
 # Compile SCHISM BMI shared libraries and BMI driver that will allow the user to test the SCHISM BMI functionality for a given simulation
 
