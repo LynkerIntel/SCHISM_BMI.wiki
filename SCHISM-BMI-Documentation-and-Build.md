@@ -83,12 +83,10 @@ This wiki page here illustrates the SCHISM model and it's BMI dependencies for c
 
 4. `cmake ../`
 
-5. `cmake --build . --target testbmifortranmodel`
+5. `cmake --build . --target schism_driver`
 
-6. `cmake --build . --target schism_driver`
+6. Once these steps are completed, you should see that a `schism_driver` executable has been created. This is linked to the SCHISM BMI shared libraries and should allow you to evaluate a SCHISM model using BMI functionality. 
 
-7. Once these steps are completed, you should see that a `schism_driver` executable has been created. This is linked to the SCHISM BMI shared libraries and should allow you to evaluate a SCHISM model using BMI functionality. 
+7. Copy over the `schism_driver` within the "build" directory you've created to your SCHISM model setup. Then, copy over the file within `./SCHISM_BMI/namelist.input` to your SCHISM model setup. The `namelist.input` is basically the BMI configuration file required to specify SCHISM model dependencies need to execute its BMI shared libraries and a linked BMI driver. 
 
-8. Copy over the `schism_driver` within the "build" directory you've created to your SCHISM model setup. Then, copy over the file within `./SCHISM_BMI/namelist.input` to your SCHISM model setup. The `namelist.input` is basically the BMI configuration file required to specify SCHISM model dependencies need to execute its BMI shared libraries and a linked BMI driver. 
-
-9. Within your SCHISM model setup directory, you execute the SCHISM BMI model with the following command line that essentially links the Intel MPI capabilities to the BMI driver executable: `mpirun -np 1 schism_driver namelist.input`
+8. Within your SCHISM model setup directory, you execute the SCHISM BMI model with the following command line that essentially links the Intel MPI capabilities to the BMI driver executable: `mpirun -np 1 schism_driver namelist.input`
